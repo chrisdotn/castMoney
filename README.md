@@ -1,18 +1,36 @@
-# Sim IDX Sample Project
+# Sim IDX Clanker Token Tracker
 
-**Sim IDX** is a framework that helps you build and deploy applications that index blockchain data in minutes. Define listeners that react to specific onchain events, extract relevant data, and automatically make this data queryable via an API.
+This IDX project tracks the creation of Clanker Token vor Clanker versions v1.0.0, v2.0.0, v3.0.0, v3.1.0, and v4.0.0 on BASE. The contracts are deployed at these addresses:
 
-This sample project indexes **Uniswap V3 Factory pool creation events** and serves as your starting point for building with Sim IDX.
+| Version | Factory Address                                              |
+|---------|--------------------------------------------------------------|
+| 1.0.0   | `0x9B84fcE5Dcd9a38d2D01d5D72373F6b6b067c3e1`                 |
+| 2.0.0   | `0x732560fa1d1A76350b1A500155BA978031B53833`                 |
+| 3.0.0   | `0x375C15db32D28cEcdcAB5C03Ab889bf15cbD2c5E`                 |
+| 3.1.0   | `0x2A787b2362021cC3eEa3C24C4748a6cD5B687382`                 |
+| 4.0.0   | `0xE85A59c628F7d27878ACeB4bf3b35733630083a9`                 |
 
-When you're ready to continue, the [Quickstart guide](https://docs.sim.dune.com/idx) will walk you through authenticating and testing your listener on real data.
+The app tracks the `TokenCreated` events for clanker tokens. It emits these events:
 
-## What You'll Edit
+| Event Name                    | Version  | Test Block |
+|-------------------------------|----------|------------|
+| `ClankerTokenCreatedV1_0_0`   | v1.0.0   | 23626433   |
+| `ClankerTokenCreatedV2_0_0`   | v2.0.0   | 23625440   |
+| `ClankerTokenCreatedV3_0_0`   | v3.0.0   | 27239351   |
+| `ClankerTokenCreatedV3_1_0`   | v3.1.0   | 34991688   |
+| `ClankerTokenCreatedV4_0_0`   | v4.0.0   | 35005235   |
 
-The main files and folders you'll work with are:
+It also tracks coin creations for zora Tokens on BASE. Spcifically, it tracks coins v1, coins v4 and creatorCoins. The address of the factory is:
 
--   **`abis/`** - Add JSON ABI files for contracts you want to index.
--   **`listeners/src/`** - Define your `Triggers` contract in `Main.sol` and implement your handler logic in one or more listener contracts.
--   **`apis/src/index.ts`** - Define APIs for your indexed data.
+The factory contract is deployed at `0x777777751622c0d3258f214F9DF38E35BF45baF3` on the BASE blockchain.
+
+The listener emits these events (test blocks have the event)
+
+| Event Name                            | Test Block  |
+|---------------------------------------|-------------|
+| `ZoraCoinCreated`                     | 26875151    |
+| `ZoraCoinCreatedV4`                   | 32126452    |
+| `ZoraCreatorCoinCreated`              | 32127961    |
 
 ## App Structure
 
@@ -28,14 +46,3 @@ The main files and folders you'll work with are:
     └── test/
         └── Main.t.sol           # Unit tests for your listener
 ```
-
-The `listeners/` directory is a Foundry project where your indexing logic lives. For a detailed breakdown of each file and folder, see the [App Folder Structure](https://docs.sim.dune.com/idx/app-structure) documentation.
-
-## Next Steps
-
-Ready to start building? Check out our comprehensive guides:
-
--   **[Deploying Your App](https://docs.sim.dune.com/idx/deployment)** - Deploy your app
--   **[Adding ABIs](https://docs.sim.dune.com/idx/cli#sim-abi)** - How to add contract ABIs
--   **[Writing Listeners](https://docs.sim.dune.com/idx/listener)** - Define your indexing logic
--   **[CLI Reference](https://docs.sim.dune.com/idx/cli)** - All available commands

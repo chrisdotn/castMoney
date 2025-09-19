@@ -3,11 +3,119 @@ import { pgEnum, pgTable as table } from "drizzle-orm/pg-core";
 import * as t from "drizzle-orm/pg-core";
 import { db, types } from "@duneanalytics/sim-idx";
 
-export const poolCreated = table("pool_created", {
-  chainId: db.uint64('chain_id'),
+export const clankerTokenCreatedV100 = table("clanker_token_created_v1_0_0", {
+  tokenAddress: db.address('token_address'),
+  lpNftId: db.uint256('lp_nft_id'),
+  deployer: db.address('deployer'),
+  fid: db.uint256('fid'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  supply: db.uint256('supply'),
+  lockerAddress: db.address('locker_address'),
+  castHash: t.text('cast_hash'),
+  txHash: db.bytes32('tx_hash'),
+})
+
+export const clankerTokenCreatedV200 = table("clanker_token_created_v2_0_0", {
+  tokenAddress: db.address('token_address'),
+  positionId: db.uint256('position_id'),
+  deployer: db.address('deployer'),
+  fid: db.uint256('fid'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  supply: db.uint256('supply'),
+  lockerAddress: db.address('locker_address'),
+  castHash: t.text('cast_hash'),
+  txHash: db.bytes32('tx_hash'),
+})
+
+export const clankerTokenCreatedV300 = table("clanker_token_created_v3_0_0", {
+  tokenAddress: db.address('token_address'),
+  positionId: db.uint256('position_id'),
+  deployer: db.address('deployer'),
+  fid: db.uint256('fid'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  supply: db.uint256('supply'),
+  castHash: t.text('cast_hash'),
+  txHash: db.bytes32('tx_hash'),
+})
+
+export const clankerTokenCreatedV310 = table("clanker_token_created_v3_1_0", {
+  tokenAddress: db.address('token_address'),
+  creatorAdmin: db.address('creator_admin'),
+  interfaceAdmin: db.address('interface_admin'),
+  creatorRewardRecipient: db.address('creator_reward_recipient'),
+  interfaceRewardRecipient: db.address('interface_reward_recipient'),
+  positionId: db.uint256('position_id'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  startingTickIfToken0IsNewToken: db.int24('starting_tick_if_token0_is_new_token'),
+  metadata: t.text('metadata'),
+  amountTokensBought: db.uint256('amount_tokens_bought'),
+  vaultDuration: db.uint256('vault_duration'),
+  vaultPercentage: db.uint8('vault_percentage'),
+  msgSender: db.address('msg_sender'),
+  txHash: db.bytes32('tx_hash'),
+})
+
+export const clankerTokenCreatedV400 = table("clanker_token_created_v4_0_0", {
+  msgSender: db.address('msg_sender'),
+  tokenAddress: db.address('token_address'),
+  tokenAdmin: db.address('token_admin'),
+  tokenImage: t.text('token_image'),
+  tokenName: t.text('token_name'),
+  tokenSymbol: t.text('token_symbol'),
+  tokenMetadata: t.text('token_metadata'),
+  tokenContext: t.text('token_context'),
+  startingTick: db.int24('starting_tick'),
+  poolHook: db.address('pool_hook'),
+  poolId: db.bytes32('pool_id'),
+  pairedToken: db.address('paired_token'),
+  locker: db.address('locker'),
+  mevModule: db.address('mev_module'),
+  extensionsSupply: db.uint256('extensions_supply'),
+  txHash: db.bytes32('tx_hash'),
+})
+
+export const zoraCoinCreated = table("zora_coin_created", {
   caller: db.address('caller'),
+  payoutRecipient: db.address('payout_recipient'),
+  platformReferrer: db.address('platform_referrer'),
+  currency: db.address('currency'),
+  uri: t.text('uri'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  coin: db.address('coin'),
   pool: db.address('pool'),
-  token0: db.address('token0'),
-  token1: db.address('token1'),
-  fee: db.uint24('fee'),
+  version: t.text('version'),
+  txnHash: db.bytes32('txn_hash'),
+})
+
+export const zoraCoinCreatedV4 = table("zora_coin_created_v4", {
+  caller: db.address('caller'),
+  payoutRecipient: db.address('payout_recipient'),
+  platformReferrer: db.address('platform_referrer'),
+  currency: db.address('currency'),
+  uri: t.text('uri'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  coin: db.address('coin'),
+  poolKeyHash: db.bytes32('pool_key_hash'),
+  version: t.text('version'),
+  txnHash: db.bytes32('txn_hash'),
+})
+
+export const zoraCreatorCoinCreated = table("zora_creator_coin_created", {
+  caller: db.address('caller'),
+  payoutRecipient: db.address('payout_recipient'),
+  platformReferrer: db.address('platform_referrer'),
+  currency: db.address('currency'),
+  uri: t.text('uri'),
+  name: t.text('name'),
+  symbol: t.text('symbol'),
+  coin: db.address('coin'),
+  poolKeyHash: db.bytes32('pool_key_hash'),
+  version: t.text('version'),
+  txnHash: db.bytes32('txn_hash'),
 })
